@@ -11,6 +11,10 @@ services:
       # If classmates connect from their own computers, put this
       # laptop's IP here instead (find it with: ip a).
       PASV_ADDRESS: 127.0.0.1
+    volumes:
+      # Host ./files  <->  the "files" folder FTP users see after login.
+      # :Z lets the container access it under Fedora's SELinux.
+      - ./files:/home/ftpuser/files:Z
     ports:
       - "21:21"
       - "40000-40100:40000-40100"
