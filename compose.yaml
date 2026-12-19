@@ -1,0 +1,17 @@
+services:
+  ftp:
+    build: .
+    container_name: ftp-server
+    # Small helper process that keeps vsftpd running properly in Docker
+    init: true
+    environment:
+      FTP_USER: ftpuser
+      FTP_PASS: ftppass
+      # 127.0.0.1 = FileZilla runs on this same laptop.
+      # If classmates connect from their own computers, put this
+      # laptop's IP here instead (find it with: ip a).
+      PASV_ADDRESS: 127.0.0.1
+    ports:
+      - "21:21"
+      - "40000-40100:40000-40100"
+    restart: unless-stopped
